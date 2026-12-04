@@ -5,7 +5,6 @@
 </picture>
 
 <p align="left">
-  <a href="https://x.com/lordkaynn"><img src="assets/icon-x.svg" width="28" height="28" alt="X" /></a>&nbsp;
   <a href="https://www.linkedin.com/in/peerapat-tocode/"><img src="assets/icon-linkedin.svg" width="28" height="28" alt="LinkedIn" /></a>&nbsp;
   <a href="https://github.com/p1tap?tab=repositories"><img src="assets/icon-github.svg" width="28" height="28" alt="Repositories" /></a>
 </p>
