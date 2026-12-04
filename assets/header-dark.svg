@@ -1,0 +1,30 @@
+<svg width="880" height="152" viewBox="0 0 880 152" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="accent-line-dark" x1="0" y1="0" x2="880" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f2cc60" stop-opacity="0.95"/>
+      <stop offset="38%" stop-color="#58a6ff" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#30363d" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow-gold-v2" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="2.6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="879" height="151" rx="10" fill="#0d1117" stroke="#21262d"/>
+  <rect x="1" y="1" width="878" height="2.5" rx="1.25" fill="url(#accent-line-dark)"/>
+
+  <!-- High-contrast typography -->
+  <text x="30" y="56" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.9">Peerapat T.</text>
+  <text x="232" y="56" fill="#b1bac4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5">/  AI Engineer</text>
+
+  <text x="30" y="88" fill="#d0d7de" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5">Multi-agent orchestration, eval-gated LLM infrastructure, and production agent fleets.</text>
+
+  <!-- Hairline + readable telemetry row -->
+  <line x1="30" y1="108" x2="850" y2="108" stroke="#30363d" stroke-width="1"/>
+  <text x="30" y="131" fill="#b1bac4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">OSS:</text>
+  <text x="68" y="131" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">stablyai/orca</text>
+  <text x="172" y="131" fill="#ffd866" filter="url(#glow-gold-v2)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5">★</text>
+  <text x="188" y="131" fill="#ffd866" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700">156k</text>
+  <text x="232" y="131" fill="#b1bac4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">·   TypeScript  /  Python  /  Kubernetes  /  SQLite  /  AWS &amp; Alibaba Cloud</text>
+</svg>
