@@ -5,10 +5,9 @@
 </picture>
 
 <p align="left">
-  <a href="https://x.com/lordkaynn"><img src="https://img.shields.io/badge/X-@lordkaynn-161b22?style=flat-square&logo=x&logoColor=f0f6fc" height="20" alt="X" /></a>
-  <a href="https://www.linkedin.com/in/peerapat-tocode/"><img src="https://img.shields.io/badge/LinkedIn-peerapat--tocode-161b22?style=flat-square&logo=linkedin&logoColor=f0f6fc" height="20" alt="LinkedIn" /></a>
-  <a href="https://github.com/stablyai/orca/pulls?q=is%3Apr+author%3Ap1tap"><img src="https://img.shields.io/badge/Orca_PRs-stablyai%2Forca-161b22?style=flat-square&logo=github&logoColor=f0f6fc" height="20" alt="Orca PRs" /></a>
-  <a href="https://github.com/p1tap?tab=repositories"><img src="https://img.shields.io/badge/Repositories-p1tap-161b22?style=flat-square&logo=git&logoColor=f0f6fc" height="20" alt="Repositories" /></a>
+  <a href="https://x.com/lordkaynn"><img src="assets/icon-x.svg" width="28" height="28" alt="X" /></a>&nbsp;
+  <a href="https://www.linkedin.com/in/peerapat-tocode/"><img src="assets/icon-linkedin.svg" width="28" height="28" alt="LinkedIn" /></a>&nbsp;
+  <a href="https://github.com/p1tap?tab=repositories"><img src="assets/icon-github.svg" width="28" height="28" alt="Repositories" /></a>
 </p>
 
 I build multi-agent systems and eval-gated AI infrastructure: cross-machine orchestration, automated promotion gates, resilient inference, and production full-stack automation.
