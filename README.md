@@ -13,10 +13,17 @@ I build multi-agent systems and eval-gated AI infrastructure: cross-machine orch
 
 ## Open Source
 
-| Repo | PR | Fix | Status |
-| --- | --- | --- | --- |
-| [**`stablyai/orca`**](https://github.com/stablyai/orca) | [`#56980`](https://github.com/stablyai/orca/pull/56980) | Cross-machine bot-group federation routing & turn-level peer-mail binding | **Merged** |
-| | [`#57032`](https://github.com/stablyai/orca/pull/57032) | Clear stale `agy` ACP auth state when chats switch back to Google | **Merged** |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/oss-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/oss-light.svg" />
+  <img alt="Open Source Contributions" src="assets/oss-dark.svg" width="100%" />
+</picture>
+
+<!-- OSS_PRS:START -->
+- [**`stablyai/orca`**](https://github.com/stablyai/orca) (`★ 157k`)
+  - [`#57032`](https://github.com/stablyai/orca/pull/57032) fix(antigravity): clear stale agy ACP auth state when chats switch back to Google
+  - [`#56980`](https://github.com/stablyai/orca/pull/56980) fix(bots): deliver cross-machine peer replies to the group member turn that asked
+<!-- OSS_PRS:END -->
 
 ## Projects
 
