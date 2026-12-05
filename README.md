@@ -20,11 +20,11 @@ I build multi-agent systems and eval-gated AI infrastructure: cross-machine orch
 -->
 
 <!-- OSS_PRS:START -->
-## Open Source &nbsp;<a href="https://github.com/pulls?q=is%3Apr+author%3Ap1tap+is%3Amerged+-user%3Ap1tap"><img src="assets/oss-total-merged.svg" height="20" align="absmiddle" alt="total merged PRs" /></a>
+## Open Source
 
-- [**`stablyai/orca`**](https://github.com/stablyai/orca) <img src="assets/stars-stablyai-orca.svg" height="18" align="absmiddle" alt="stars" /> <a href="https://github.com/stablyai/orca/pulls?q=is%3Apr+author%3Ap1tap+is%3Amerged"><img src="assets/merged-stablyai-orca.svg" height="18" align="absmiddle" alt="merged PRs" /></a>
-  - [`#57032`](https://github.com/stablyai/orca/pull/57032) fix(antigravity): clear stale agy ACP auth state when chats switch back to Google
-  - [`#56980`](https://github.com/stablyai/orca/pull/56980) fix(bots): deliver cross-machine peer replies to the group member turn that asked
+- [**stablyai/orca**](https://github.com/stablyai/orca) &nbsp;<a href="https://github.com/stablyai/orca/pulls?q=is%3Apr+author%3Ap1tap+is%3Amerged"><img src="assets/repo-stablyai-orca.svg" height="20" align="absmiddle" alt="stars and merged PRs" /></a>
+  - [#57032](https://github.com/stablyai/orca/pull/57032) fix(antigravity): clear stale agy ACP auth state when chats switch back to Google
+  - [#56980](https://github.com/stablyai/orca/pull/56980) fix(bots): deliver cross-machine peer replies to the group member turn that asked
 <!-- OSS_PRS:END -->
 
 ## Projects
