@@ -107,6 +107,16 @@ def fetch_oss_data() -> dict:
     }
 
 
+def render_merged_pill_svg(count: int, suffix: str = "merged") -> str:
+    label = html.escape(f"{count} {suffix}")
+    w = max(68, 22 + len(label) * 6.8)
+    return f"""<svg width="{w:.0f}" height="20" viewBox="0 0 {w:.0f} 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.5" y="0.5" width="{w - 1:.0f}" height="19" rx="9.5" fill="#1b1626" stroke="#8957e5" stroke-opacity="0.55"/>
+  <text x="{w / 2:.1f}" y="13.5" text-anchor="middle" fill="#d2a8ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600">{label}</text>
+</svg>
+"""
+
+
 def render_star_pill_svg(stars: int) -> str:
     s_str = html.escape(fmt_stars(stars))
     w = max(58, 30 + len(s_str) * 7.2)
@@ -277,18 +287,25 @@ def render_pr_markdown(data: dict) -> str:
     for pr in data["recent_prs"]:
         by_repo.setdefault(pr["repo"], []).append(pr)
 
-    lines: list[str] = []
+    all_url = f"https://github.com/pulls?q=is%3Apr+author%3A{USERNAME}+is%3Amerged+-user%3A{USERNAME}"
+    lines: list[str] = [
+        f'## Open Source &nbsp;<a href="{all_url}"><img src="assets/oss-total-merged.svg" height="20" align="absmiddle" alt="total merged PRs" /></a>',
+        "",
+    ]
     for repo_name, prs in by_repo.items():
-        pill_file = f"assets/stars-{slugify_repo(repo_name)}.svg"
+        slug = slugify_repo(repo_name)
+        star_file = f"assets/stars-{slug}.svg"
+        merged_file = f"assets/merged-{slug}.svg"
+        repo_prs_url = f"https://github.com/{repo_name}/pulls?q=is%3Apr+author%3A{USERNAME}+is%3Amerged"
         lines.append(
             f'- [**`{repo_name}`**](https://github.com/{repo_name}) '
-            f'<img src="{pill_file}" height="18" align="absmiddle" alt="stars" />'
+            f'<img src="{star_file}" height="18" align="absmiddle" alt="stars" /> '
+            f'<a href="{repo_prs_url}"><img src="{merged_file}" height="18" align="absmiddle" alt="merged PRs" /></a>'
         )
         for pr in prs:
             lines.append(f"  - [`#{pr['number']}`]({pr['url']}) {pr['title']}")
 
     if data["total_merged"] > len(data["recent_prs"]):
-        all_url = f"https://github.com/pulls?q=is%3Apr+author%3A{USERNAME}+is%3Amerged+-user%3A{USERNAME}"
         lines.append("")
         lines.append(f"[View all {data['total_merged']} merged PRs ->]({all_url})")
 
@@ -304,9 +321,18 @@ def main() -> None:
     (ASSETS / "oss-dark.svg").write_text(render_oss_svg("dark", data), encoding="utf-8")
     (ASSETS / "oss-light.svg").write_text(render_oss_svg("light", data), encoding="utf-8")
 
+    total_suffix = "merged PR" if data["total_merged"] == 1 else "merged PRs"
+    (ASSETS / "oss-total-merged.svg").write_text(
+        render_merged_pill_svg(data["total_merged"], total_suffix), encoding="utf-8"
+    )
     for repo in data["repos"][:MAX_REPOS_IN_CARD]:
-        pill_path = ASSETS / f"stars-{slugify_repo(repo['full_name'])}.svg"
-        pill_path.write_text(render_star_pill_svg(repo["stars"]), encoding="utf-8")
+        slug = slugify_repo(repo["full_name"])
+        (ASSETS / f"stars-{slug}.svg").write_text(
+            render_star_pill_svg(repo["stars"]), encoding="utf-8"
+        )
+        (ASSETS / f"merged-{slug}.svg").write_text(
+            render_merged_pill_svg(len(repo["prs"]), "merged"), encoding="utf-8"
+        )
 
     readme = README_PATH.read_text(encoding="utf-8")
     block = f"{START_MARKER}\n{render_pr_markdown(data)}\n{END_MARKER}"
