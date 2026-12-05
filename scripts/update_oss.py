@@ -124,7 +124,7 @@ def render_star_pill_svg(stars: int) -> str:
 """
 
 
-def render_header_svg(theme: str, top_repo: dict | None) -> str:
+def render_header_svg(theme: str) -> str:
     dark = theme == "dark"
     bg = "#0d1117" if dark else "#ffffff"
     border = "#21262d" if dark else "#d0d7de"
@@ -132,29 +132,9 @@ def render_header_svg(theme: str, top_repo: dict | None) -> str:
     title_c = "#ffffff" if dark else "#1f2328"
     sub_c = "#d0d7de" if dark else "#24292f"
     muted_c = "#b1bac4" if dark else "#57606a"
-    repo_c = "#f0f6fc" if dark else "#1f2328"
-    star_c = "#ffd866" if dark else "#bf8700"
-    star_num_c = "#ffd866" if dark else "#9a6700"
     grad_gold = "#f2cc60" if dark else "#d4a72c"
     grad_blue = "#58a6ff" if dark else "#0969da"
     grad_end = "#30363d" if dark else "#d0d7de"
-
-    glow_def = (
-        """    <filter id="glow-gold-hdr" x="-80%" y="-80%" width="260%" height="260%">
-      <feGaussianBlur stdDeviation="2.6" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>"""
-        if dark
-        else ""
-    )
-    star_filter = ' filter="url(#glow-gold-hdr)"' if dark else ""
-
-    repo_name = html.escape(top_repo["full_name"]) if top_repo else "stablyai/orca"
-    star_str = html.escape(fmt_stars(top_repo["stars"])) if top_repo else "157k"
-    repo_x = 68
-    star_x = repo_x + len(repo_name) * 7.6 + 10
-    num_x = star_x + 15
-    tail_x = num_x + len(star_str) * 7.6 + 12
 
     return f"""<svg width="880" height="152" viewBox="0 0 880 152" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -163,23 +143,18 @@ def render_header_svg(theme: str, top_repo: dict | None) -> str:
       <stop offset="38%" stop-color="{grad_blue}" stop-opacity="0.65"/>
       <stop offset="100%" stop-color="{grad_end}" stop-opacity="0"/>
     </linearGradient>
-{glow_def}
   </defs>
 
   <rect x="0.5" y="0.5" width="879" height="151" rx="10" fill="{bg}" stroke="{border}"/>
   <rect x="1" y="1" width="878" height="2.5" rx="1.25" fill="url(#accent-line-{theme})"/>
 
-  <text x="30" y="56" fill="{title_c}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.9">Peerapat T.</text>
-  <text x="232" y="56" fill="{muted_c}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5">/  AI Engineer</text>
+  <text x="30" y="56" fill="{title_c}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.8">p1tap</text>
+  <text x="142" y="56" fill="{muted_c}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5">/  AI Engineer</text>
 
   <text x="30" y="88" fill="{sub_c}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5">Multi-agent orchestration, eval-gated LLM infrastructure, and production agent fleets.</text>
 
   <line x1="30" y1="108" x2="850" y2="108" stroke="{divider}" stroke-width="1"/>
-  <text x="30" y="131" fill="{muted_c}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">OSS:</text>
-  <text x="{repo_x}" y="131" fill="{repo_c}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">{repo_name}</text>
-  <text x="{star_x:.1f}" y="131" fill="{star_c}"{star_filter} font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5">★</text>
-  <text x="{num_x:.1f}" y="131" fill="{star_num_c}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700">{star_str}</text>
-  <text x="{tail_x:.1f}" y="131" fill="{muted_c}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">·   TypeScript  /  Python  /  Kubernetes  /  SQLite  /  AWS &amp; Alibaba Cloud</text>
+  <text x="30" y="131" fill="{muted_c}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">TypeScript  /  Python  /  PyTorch  /  Kubernetes  /  AWS &amp; Cloud</text>
 </svg>
 """
 
@@ -322,11 +297,10 @@ def render_pr_markdown(data: dict) -> str:
 
 def main() -> None:
     data = fetch_oss_data()
-    top_repo = data["repos"][0] if data["repos"] else None
 
     ASSETS.mkdir(parents=True, exist_ok=True)
-    (ASSETS / "header-dark.svg").write_text(render_header_svg("dark", top_repo), encoding="utf-8")
-    (ASSETS / "header-light.svg").write_text(render_header_svg("light", top_repo), encoding="utf-8")
+    (ASSETS / "header-dark.svg").write_text(render_header_svg("dark"), encoding="utf-8")
+    (ASSETS / "header-light.svg").write_text(render_header_svg("light"), encoding="utf-8")
     (ASSETS / "oss-dark.svg").write_text(render_oss_svg("dark", data), encoding="utf-8")
     (ASSETS / "oss-light.svg").write_text(render_oss_svg("light", data), encoding="utf-8")
 
