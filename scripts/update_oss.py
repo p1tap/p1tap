@@ -302,7 +302,7 @@ def render_pr_markdown(data: dict) -> str:
     for pr in data["recent_prs"]:
         by_repo.setdefault(pr["repo"], []).append(pr)
 
-    lines: list[str] = ["**Recent merged PRs**", ""]
+    lines: list[str] = []
     for repo_name, prs in by_repo.items():
         pill_file = f"assets/stars-{slugify_repo(repo_name)}.svg"
         lines.append(
