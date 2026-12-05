@@ -16,6 +16,7 @@ I build multi-agent systems and eval-gated AI infrastructure: cross-machine orch
 | Repo | PR | Fix | Status |
 | --- | --- | --- | --- |
 | [**`stablyai/orca`**](https://github.com/stablyai/orca)<br/><a href="https://github.com/stablyai/orca/stargazers"><img src="https://img.shields.io/github/stars/stablyai/orca?style=flat-square&label=%E2%98%85&labelColor=21262d&color=e3b341" height="18" alt="Orca stars" /></a> | [`#56980`](https://github.com/stablyai/orca/pull/56980) | Cross-machine bot-group federation routing & turn-level peer-mail binding | **Merged** |
+| | [`#57032`](https://github.com/stablyai/orca/pull/57032) | Clear stale `agy` ACP auth state when chats switch back to Google | **Merged** |
 
 ## Projects
 
