@@ -20,29 +20,25 @@ I build multi-agent systems and eval-gated AI infrastructure: cross-machine orch
 -->
 
 <!-- OSS_PRS:START -->
-## Open Source
+## Contributions
 
 - [**stablyai/orca**](https://github.com/stablyai/orca) &nbsp;<a href="https://github.com/stablyai/orca/pulls?q=is%3Apr+author%3Ap1tap+is%3Amerged"><img src="assets/repo-stablyai-orca.svg" height="20" align="absmiddle" alt="stars and merged PRs" /></a>
   - [#57032](https://github.com/stablyai/orca/pull/57032) fix(antigravity): clear stale agy ACP auth state when chats switch back to Google
   - [#56980](https://github.com/stablyai/orca/pull/56980) fix(bots): deliver cross-machine peer replies to the group member turn that asked
 <!-- OSS_PRS:END -->
 
-## Projects
+## Systems
 
-| Project | What it does | Stack |
-| --- | --- | --- |
-| [**LLM Gateway Platform**](https://github.com/p1tap/vbot-model-gateway) | Multi-provider k3s LLM gateway with failover, circuit breaking & eval-gated deploys. | `k3s` `Argo CD` `Terraform` `Redis` |
-| [**RAG Evaluation Platform**](https://github.com/p1tap/vbot-rag-eval) | Eval-gated RAG pipeline with golden sets, multi-judge scoring & CI gates. | `Python` `RAG` `LLM-as-Judge` |
-| [**Backbone Fine-Tuning**](https://github.com/p1tap/backbone-case-study) | Eval-gated LLM fine-tuning & behavioral regression release pipeline. | `PyTorch` `QLoRA` `vLLM` |
-| [**GearFlow AI**](https://github.com/p1tap/toolshare-aws) | Serverless AWS marketplace with Bedrock RAG, Step Functions & Stripe. | `TypeScript` `React` `AWS Bedrock` |
-| [**Vbot**](https://github.com/NU8B/Vbot) | Local multimodal AI character runtime (LLM, TTS/STT, avatar) for consumer GPUs. | `Python` `LLM` `TTS/STT` |
-| [**Agent Selection Engine**](https://github.com/NU8B/agent_select_nono) | Hybrid vector + lexical routing engine with custom embeddings. | `Embeddings` `Vector Search` |
+- [**vbot-model-gateway**](https://github.com/p1tap/vbot-model-gateway) · Multi-provider k3s LLM gateway with automatic failover, Redis circuit breaking & eval-gated Argo CD deploys <sub>`k3s` `Argo CD` `Terraform` `Redis`</sub>
+- [**vbot-rag-eval**](https://github.com/p1tap/vbot-rag-eval) · Eval-gated RAG pipeline with frozen golden sets, multi-judge scoring & CI regression gates <sub>`Python` `RAG` `LLM-as-Judge`</sub>
+- [**backbone-case-study**](https://github.com/p1tap/backbone-case-study) · Evaluation-gated LLM fine-tuning & behavioral regression release pipeline <sub>`PyTorch` `QLoRA` `vLLM`</sub>
+- [**GearFlow AI**](https://github.com/p1tap/toolshare-aws) · Cloud-deployed serverless AWS marketplace with Bedrock RAG, Step Functions & Stripe <sub>`TypeScript` `React` `AWS Bedrock`</sub>
+- [**Vbot**](https://github.com/NU8B/Vbot) · Shipped local multimodal AI desktop runtime (LLM, TTS/STT, avatar) for consumer GPUs <sub>`Python` `LLM` `TTS/STT`</sub>
+- [**agent_select_nono**](https://github.com/NU8B/agent_select_nono) · Hybrid vector + lexical agent routing engine with custom embeddings <sub>`Embeddings` `Vector Search`</sub>
 
 ## Stack
 
-| Area | Tools |
-| --- | --- |
-| **AI & Agents** | `TypeScript` `Python` `Multi-Agent Orchestration` `Tool Calling` `Evals` `PyTorch` `QLoRA/PEFT` `vLLM` `RAG` `Amazon Bedrock` |
-| **Infra & Delivery** | `Docker` `Kubernetes (k3s)` `Argo CD` `Terraform` `GitHub Actions` `Prometheus` `Grafana` `k6` |
-| **Full-stack & Data** | `React` `Next.js` `Node.js` `PostgreSQL` `SQLite` `MongoDB` `DynamoDB` `Redis` |
-| **Cloud** | `Alibaba Cloud` `AWS (Lambda, API Gateway, Cognito, S3, Step Functions, Bedrock)` `Stripe` |
+- **AI & Agents:** `TypeScript` `Python` `Multi-Agent Orchestration` `Tool Calling` `Evals` `PyTorch` `QLoRA/PEFT` `vLLM` `RAG` `Amazon Bedrock`
+- **Infra & Delivery:** `Docker` `Kubernetes (k3s)` `Argo CD` `Terraform` `GitHub Actions` `Prometheus` `Grafana` `k6`
+- **Full-stack & Data:** `React` `Next.js` `Node.js` `PostgreSQL` `SQLite` `MongoDB` `DynamoDB` `Redis`
+- **Cloud:** `Alibaba Cloud` `AWS (Lambda, API Gateway, Cognito, S3, Step Functions, Bedrock)` `Stripe`

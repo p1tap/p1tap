@@ -288,7 +288,7 @@ def render_pr_markdown(data: dict) -> str:
         by_repo.setdefault(pr["repo"], []).append(pr)
 
     all_url = f"https://github.com/pulls?q=is%3Apr+author%3A{USERNAME}+is%3Amerged+-user%3A{USERNAME}"
-    lines: list[str] = ["## Open Source", ""]
+    lines: list[str] = ["## Contributions", ""]
     if data["repo_count"] > 1:
         lines.append(
             f"<sub>{data['total_merged']} merged PRs across {data['repo_count']} repositories · "
