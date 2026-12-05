@@ -20,7 +20,9 @@ I build multi-agent systems and eval-gated AI infrastructure: cross-machine orch
 </picture>
 
 <!-- OSS_PRS:START -->
-- [**`stablyai/orca`**](https://github.com/stablyai/orca) (`★ 157k`)
+**Recent merged PRs**
+
+- [**`stablyai/orca`**](https://github.com/stablyai/orca) <img src="assets/stars-stablyai-orca.svg" height="18" align="absmiddle" alt="stars" />
   - [`#57032`](https://github.com/stablyai/orca/pull/57032) fix(antigravity): clear stale agy ACP auth state when chats switch back to Google
   - [`#56980`](https://github.com/stablyai/orca/pull/56980) fix(bots): deliver cross-machine peer replies to the group member turn that asked
 <!-- OSS_PRS:END -->

@@ -13,6 +13,9 @@ import urllib.request
 USERNAME = "p1tap"
 EXCLUDED_OWNERS = {"p1tap", "nu8b"}
 MIN_STARS = 50
+MAX_REPOS_IN_CARD = 5
+MAX_RECENT_PRS = 3
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 README_PATH = ROOT / "README.md"
@@ -39,21 +42,20 @@ def gh_get(path: str) -> dict:
 def fmt_stars(n: int) -> str:
     if n >= 100_000:
         return f"{round(n / 1000)}k"
-    if n >= 10_000:
-        return f"{n / 1000:.1f}k".replace(".0k", "k")
     if n >= 1_000:
         return f"{n / 1000:.1f}k".replace(".0k", "k")
     return str(n)
 
 
-def fetch_oss_data() -> dict:
-    q_merged = urllib.parse.quote(f"type:pr author:{USERNAME} is:merged -user:{USERNAME} is:public")
-    merged_res = gh_get(f"/search/issues?q={q_merged}&sort=updated&order=desc&per_page=100")
+def slugify_repo(full_name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", full_name.lower()).strip("-")
 
-    q_closed_unmerged = urllib.parse.quote(
-        f"type:pr author:{USERNAME} is:closed is:unmerged -user:{USERNAME} is:public"
+
+def fetch_oss_data() -> dict:
+    q_merged = urllib.parse.quote(
+        f"type:pr author:{USERNAME} is:merged -user:{USERNAME} is:public"
     )
-    unmerged_res = gh_get(f"/search/issues?q={q_closed_unmerged}&per_page=1")
+    merged_res = gh_get(f"/search/issues?q={q_merged}&sort=updated&order=desc&per_page=100")
 
     repos: dict[str, dict] = {}
     for item in merged_res.get("items", []):
@@ -73,6 +75,8 @@ def fetch_oss_data() -> dict:
                 "number": item["number"],
                 "title": item["title"].strip(),
                 "url": item["html_url"],
+                "updated_at": item.get("updated_at", ""),
+                "repo": full_name,
             }
         )
 
@@ -87,18 +91,37 @@ def fetch_oss_data() -> dict:
         reverse=True,
     )
     total_merged = sum(len(r["prs"]) for r in ordered_repos)
-    total_unmerged = int(unmerged_res.get("total_count", 0))
-    total_closed = total_merged + total_unmerged
-    merge_rate = round((total_merged / total_closed) * 100) if total_closed > 0 else 100
     total_stars = sum(r["stars"] for r in ordered_repos)
+    all_recent = sorted(
+        (pr for r in ordered_repos for pr in r["prs"]),
+        key=lambda pr: (pr["updated_at"], pr["number"]),
+        reverse=True,
+    )
 
     return {
         "repos": ordered_repos,
+        "recent_prs": all_recent[:MAX_RECENT_PRS],
         "total_merged": total_merged,
-        "merge_rate": merge_rate,
         "total_stars": total_stars,
         "repo_count": len(ordered_repos),
     }
+
+
+def render_star_pill_svg(stars: int) -> str:
+    s_str = html.escape(fmt_stars(stars))
+    w = max(58, 30 + len(s_str) * 7.2)
+    return f"""<svg width="{w:.0f}" height="20" viewBox="0 0 {w:.0f} 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="pill-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="1.4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="0.5" y="0.5" width="{w - 1:.0f}" height="19" rx="9.5" fill="#161b22" stroke="#e3b341" stroke-opacity="0.45"/>
+  <text x="11" y="14" fill="#ffd866" filter="url(#pill-glow)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11">★</text>
+  <text x="24" y="13.5" fill="#ffd866" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700">{s_str}</text>
+</svg>
+"""
 
 
 def render_header_svg(theme: str, top_repo: dict | None) -> str:
@@ -173,8 +196,6 @@ def render_oss_svg(theme: str, data: dict) -> str:
     dim = "#8b949e" if dark else "#656d76"
     gold = "#ffd866" if dark else "#9a6700"
     gold_star = "#ffd866" if dark else "#bf8700"
-    purple_bg = "#211830" if dark else "#fbefff"
-    purple_border = "#8957e5" if dark else "#8250df"
     purple_text = "#d2a8ff" if dark else "#8250df"
     bar_start = "#8957e5" if dark else "#8250df"
     bar_end = "#f2cc60" if dark else "#d4a72c"
@@ -189,24 +210,24 @@ def render_oss_svg(theme: str, data: dict) -> str:
     )
     star_filter = ' filter="url(#dash-gold-glow)"' if dark else ""
 
-    repos = data["repos"][:6]
+    repos = data["repos"][:MAX_REPOS_IN_CARD]
     max_prs = max((len(r["prs"]) for r in repos), default=1)
     row_h = 34
     base_y = 152
     height = max(196, base_y + len(repos) * row_h + 16)
 
     total_merged = data["total_merged"]
-    merge_rate = data["merge_rate"]
     total_stars_str = fmt_stars(data["total_stars"])
     repo_count = data["repo_count"]
-    repo_label = "upstream repo" if repo_count == 1 else "upstream repos"
+    repo_label = "repository" if repo_count == 1 else "repositories"
+    pr_word = "PR" if total_merged == 1 else "PRs"
 
     merged_num_w = len(str(total_merged)) * 16
-    rate_x = 42 + merged_num_w + 14
+    merged_label_x = 42 + merged_num_w + 10
     stars_num_w = len(total_stars_str) * 15.5
     stars_label_x = 350 + stars_num_w + 10
     repo_num_w = len(str(repo_count)) * 16
-    repo_label_x = 606 + repo_num_w + 12
+    repo_label_x = 606 + repo_num_w + 10
 
     bar_x = 280
     bar_max_w = 486
@@ -247,28 +268,27 @@ def render_oss_svg(theme: str, data: dict) -> str:
 
   <rect x="0.5" y="0.5" width="879" height="{height - 1}" rx="10" fill="{bg}" stroke="{border}"/>
 
-  <text x="26" y="30" fill="{muted}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.2">OPEN SOURCE CONTRIBUTIONS</text>
-  <text x="854" y="30" text-anchor="end" fill="{dim}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">LIVE VIA GITHUB API</text>
+  <text x="26" y="30" fill="{muted}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.2">OPEN SOURCE</text>
+  <text x="854" y="30" text-anchor="end" fill="{dim}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">UPDATED DAILY</text>
 
   <rect x="26" y="44" width="264" height="64" rx="8" fill="{tile_bg}" stroke="{border}"/>
-  <text x="42" y="65" fill="{dim}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">MERGED EXTERNAL PRS</text>
+  <text x="42" y="65" fill="{dim}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">MERGED PRS</text>
   <text x="42" y="95" fill="{text_hi}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="700">{total_merged}</text>
-  <rect x="{rate_x}" y="77" width="70" height="20" rx="10" fill="{purple_bg}" stroke="{purple_border}" stroke-opacity="0.65"/>
-  <text x="{rate_x + 35}" y="90.5" text-anchor="middle" fill="{purple_text}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600">{merge_rate}% rate</text>
+  <text x="{merged_label_x}" y="94" fill="{dim}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">upstream {pr_word}</text>
 
   <rect x="308" y="44" width="264" height="64" rx="8" fill="{tile_bg}" stroke="{gold_border}" stroke-opacity="0.4"/>
-  <text x="324" y="65" fill="{dim}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">UPSTREAM REPO REACH</text>
+  <text x="324" y="65" fill="{dim}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">REPO STARS</text>
   <text x="324" y="95" fill="{gold_star}"{star_filter} font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22">★</text>
   <text x="350" y="95" fill="{gold}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="700">{html.escape(total_stars_str)}</text>
-  <text x="{stars_label_x:.0f}" y="94" fill="{dim}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">total stars</text>
+  <text x="{stars_label_x:.0f}" y="94" fill="{dim}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">combined</text>
 
   <rect x="590" y="44" width="264" height="64" rx="8" fill="{tile_bg}" stroke="{border}"/>
-  <text x="606" y="65" fill="{dim}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">REPOS CONTRIBUTED</text>
+  <text x="606" y="65" fill="{dim}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">REPOSITORIES</text>
   <text x="606" y="95" fill="{text_hi}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="700">{repo_count}</text>
   <text x="{repo_label_x}" y="94" fill="{dim}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">{repo_label}</text>
 
   <line x1="26" y1="124" x2="854" y2="124" stroke="{border}" stroke-width="1"/>
-  <text x="26" y="143" fill="{dim}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">MERGED PRS BY REPOSITORY</text>
+  <text x="26" y="143" fill="{dim}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">BY REPOSITORY</text>
 
 {rows_block}
 </svg>
@@ -276,14 +296,27 @@ def render_oss_svg(theme: str, data: dict) -> str:
 
 
 def render_pr_markdown(data: dict) -> str:
-    lines: list[str] = []
-    for repo in data["repos"]:
-        name = repo["full_name"]
-        stars = fmt_stars(repo["stars"])
-        lines.append(f"- [**`{name}`**](https://github.com/{name}) (`★ {stars}`)")
-        for pr in repo["prs"][:8]:
-            title = pr["title"]
-            lines.append(f"  - [`#{pr['number']}`]({pr['url']}) {title}")
+    # Group only the top N recent PRs so the README stays compact even at 100+ merged PRs.
+    by_repo: dict[str, list[dict]] = {}
+    repo_meta = {r["full_name"]: r for r in data["repos"]}
+    for pr in data["recent_prs"]:
+        by_repo.setdefault(pr["repo"], []).append(pr)
+
+    lines: list[str] = ["**Recent merged PRs**", ""]
+    for repo_name, prs in by_repo.items():
+        pill_file = f"assets/stars-{slugify_repo(repo_name)}.svg"
+        lines.append(
+            f'- [**`{repo_name}`**](https://github.com/{repo_name}) '
+            f'<img src="{pill_file}" height="18" align="absmiddle" alt="stars" />'
+        )
+        for pr in prs:
+            lines.append(f"  - [`#{pr['number']}`]({pr['url']}) {pr['title']}")
+
+    if data["total_merged"] > len(data["recent_prs"]):
+        all_url = f"https://github.com/pulls?q=is%3Apr+author%3A{USERNAME}+is%3Amerged+-user%3A{USERNAME}"
+        lines.append("")
+        lines.append(f"[View all {data['total_merged']} merged PRs ->]({all_url})")
+
     return "\n".join(lines)
 
 
@@ -296,6 +329,10 @@ def main() -> None:
     (ASSETS / "header-light.svg").write_text(render_header_svg("light", top_repo), encoding="utf-8")
     (ASSETS / "oss-dark.svg").write_text(render_oss_svg("dark", data), encoding="utf-8")
     (ASSETS / "oss-light.svg").write_text(render_oss_svg("light", data), encoding="utf-8")
+
+    for repo in data["repos"][:MAX_REPOS_IN_CARD]:
+        pill_path = ASSETS / f"stars-{slugify_repo(repo['full_name'])}.svg"
+        pill_path.write_text(render_star_pill_svg(repo["stars"]), encoding="utf-8")
 
     readme = README_PATH.read_text(encoding="utf-8")
     block = f"{START_MARKER}\n{render_pr_markdown(data)}\n{END_MARKER}"
