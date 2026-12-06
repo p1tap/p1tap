@@ -23,6 +23,7 @@ I build multi-agent systems and eval-gated AI infrastructure: cross-machine orch
 ## Contributions
 
 - [**stablyai/orca**](https://github.com/stablyai/orca) &nbsp;<a href="https://github.com/stablyai/orca/pulls?q=is%3Apr+author%3Ap1tap+is%3Amerged"><img src="assets/repo-stablyai-orca.svg" height="20" align="absmiddle" alt="stars and merged PRs" /></a>
+  - [#57980](https://github.com/stablyai/orca/pull/57980) fix(gitlab): stop reading a Windows drive-path remote as an scp host
   - [#57032](https://github.com/stablyai/orca/pull/57032) fix(antigravity): clear stale agy ACP auth state when chats switch back to Google
   - [#56980](https://github.com/stablyai/orca/pull/56980) fix(bots): deliver cross-machine peer replies to the group member turn that asked
 <!-- OSS_PRS:END -->
